@@ -13,38 +13,38 @@ class ParkingSlot:
         self.vehicle=None
 
 class CarPark:
-    def __init__(self,slots,rates):
+    def __init__(self,slots):
         self.slots=slots
-        self.rates=rates
-        rates={
+        self.rates={
             "motorcycle":20,
             "car":50,
             "truck":60
         }  #costs/hour
 
-slots=int(input("Number of parking slots:"))
-slots=[] #empty parking lot
+total=int(input("Number of parking slots:")) 
 
-for i in range(slots): #ONE PARKING SLOT OBJECT IS CREATED FOR EACH LOOP,
+slots=[] #empty list of ParkingSlot objects
+
+for i in range(total): #ONE PARKING SLOT OBJECT IS CREATED FOR EACH LOOP,
     #First loop creates ParkingSlot(1) [Slot1] added to list
     slots.append(ParkingSlot(i+1))  #add new slot to the list #start numbering from 1 
 
 #find free slot
-def find_free_slot(self):
-    for slot in self.slots:
-        if not slot.occupied:
-            return slot #IE if slot slot4 is empty the slot becomes ParkingSlot
-        return None
+    def find_free_slot(self):
+        for slot in self.slots:
+            if not slot.occupied:
+                return slot #IE if slot slot4 is empty the slot becomes ParkingSlot
+                return None
 
-#park vehicld
-def park_vehicle(self):
+#park vehicle
+    def park_vehicle(self):
 
-    registration_no=input("Registration number:")
-    vehicle_type=input("Vehicle type(motorcycle,car/truck):").lower()
+        registration_no=input("Registration number:")
+        vehicle_type=input("Vehicle type(motorcycle,car/truck):").lower()
 
-    if vehicle_type not in self.rates:
-        print("Invalid  vehicle type")
-        return
+        if vehicle_type not in self.rates:
+            print("Invalid  vehicle type")
+            return
 
     #check if already parked
     for slot in self.slots:
@@ -52,19 +52,19 @@ def park_vehicle(self):
             print("Vehicle is already parked")
             return
 
-        slot=self.find_free_slot()
+slot=self.find_free_slot()
 
-        if slot is None:
-            print("Parking is full")
-            return
+if slot is None:
+    print("Parking is full")
+    return
 
-        vehicle=Vehicle(registration_no,vehicle_type)
-        vehicle.entry_time=datetime.now()
+vehicle=Vehicle(registration_no,vehicle_type)
+vehicle.entry_time=datetime.now()
 
-        slot.vehicle=vehicle
-        slot.occupied=True
+slot.vehicle=vehicle
+slot.occupied=True
 
-        print(f'Vehicle parked in slot{slot.slot_number}')
+print(f'Vehicle parked in slot{slot.slot_number}')
 
 #remove vehicle
 def remove_vehicle(self):
