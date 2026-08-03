@@ -41,25 +41,25 @@ class CarPark:
             print("Invalid  vehicle type")
             return
 
-    #check if already parked
-    for slot in self.slots:
-        if slot.occupied and slot.vehicle.registration_no==registration_no:
-            print("Vehicle is already parked")
+        #check if already parked
+        for slot in self.slots:
+            if slot.occupied and slot.vehicle.registration_no==registration_no:
+                print("Vehicle is already parked")
+                return
+
+        slot=self.find_free_slot()
+
+        if slot is None:
+            print("Parking is full")
             return
 
-slot=self.find_free_slot()
+        vehicle=Vehicle(registration_no,vehicle_type)
+        vehicle.entry_time=datetime.now()
 
-if slot is None:
-    print("Parking is full")
-    return
+        slot.vehicle=vehicle
+        slot.occupied=True
 
-vehicle=Vehicle(registration_no,vehicle_type)
-vehicle.entry_time=datetime.now()
-
-slot.vehicle=vehicle
-slot.occupied=True
-
-print(f'Vehicle parked in slot{slot.slot_number}')
+        print(f'Vehicle parked in slot{slot.slot_number}')
 
     #remove vehicle
     def remove_vehicle(self):
@@ -84,9 +84,9 @@ print(f'Vehicle parked in slot{slot.slot_number}')
                 slot.vehicle=None
                 slot.occupied=False
 
-            return
+                return
 
-        print("Vehicle not found")
+            print("Vehicle not found")
 
     def status(self):
 
@@ -153,19 +153,14 @@ print(f'Vehicle parked in slot{slot.slot_number}')
                 break
 
             else:
-                print("Invalid choice")
-
-    slots=[] #empty list of ParkingSlot objects
-
-    for i in range(total): #ONE PARKING SLOT OBJECT IS CREATED FOR EACH LOOP,
-    #First loop creates ParkingSlot(1) [Slot1] added to list
-        slots.append(ParkingSlot(i+1))  #add new slot to the list #start numbering from 1 
+                print("Invalid choice") 
 
 def main():
     total=int(input("Enter total parking slots"))
-    carpark=CarPark(total)
+    slots=[]
+    for i in range(total):#ONE PARKING SLOT OBJECT IS CREATED FOR EACH LOOP,
+    #First loop creates ParkingSlot(1) [Slot1] added to list
+        slots.append(ParkingSlot(i+1))  #add new slot to the list #start numbering from 1 
+    carpark=CarPark(slots)
     carpark.menu()
 main()
-
-
-
